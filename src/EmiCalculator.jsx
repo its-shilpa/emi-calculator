@@ -36,7 +36,13 @@ export default function EmiCalculator() {
 
   return (
     <main className="emi">
-      <h1>Loan EMI Calculator</h1>
+      <header className="emi__header">
+        <div className="emi__logo" aria-hidden="true">₹</div>
+        <div>
+          <h1>Loan EMI Calculator</h1>
+          <p className="emi__subtitle">Plan your monthly repayments in seconds</p>
+        </div>
+      </header>
 
       <form className="emi__form" onSubmit={(e) => e.preventDefault()} noValidate>
         <Field
@@ -78,9 +84,15 @@ export default function EmiCalculator() {
               <strong>{inr(result.emi)}</strong>
             </div>
             <dl className="emi__breakdown">
-              <div><dt>Principal</dt><dd>{inr(Number(form.amount))}</dd></div>
-              <div><dt>Total interest</dt><dd>{inr(result.totalInterest)}</dd></div>
-              <div><dt>Total payable</dt><dd>{inr(result.totalPayment)}</dd></div>
+              <div>
+                <dt><i className="emi__dot emi__dot--principal" aria-hidden="true" />Principal</dt>
+                <dd>{inr(Number(form.amount))}</dd>
+              </div>
+              <div>
+                <dt><i className="emi__dot emi__dot--interest" aria-hidden="true" />Total interest</dt>
+                <dd>{inr(result.totalInterest)}</dd>
+              </div>
+              <div className="is-total"><dt>Total payable</dt><dd>{inr(result.totalPayment)}</dd></div>
             </dl>
             <div className="emi__bar" aria-hidden="true">
               <span style={{ width: `${100 - interestShare}%` }} />
