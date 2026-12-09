@@ -37,11 +37,8 @@ export default function EmiCalculator() {
   return (
     <main className="emi">
       <header className="emi__header">
-        <div className="emi__logo" aria-hidden="true">₹</div>
-        <div>
-          <h1>Loan EMI Calculator</h1>
-          <p className="emi__subtitle">Plan your monthly repayments in seconds</p>
-        </div>
+        <h1>Loan EMI Calculator</h1>
+        <p className="emi__subtitle">Work out your monthly instalment and the total interest you'll pay.</p>
       </header>
 
       <form className="emi__form" onSubmit={(e) => e.preventDefault()} noValidate>
